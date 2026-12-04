@@ -1,85 +1,84 @@
-#include &lt;iostream&gt;
-#include &lt;fstream&gt;
-#include &lt;string&gt;
+#include <fstream>
+#include <iostream>
+#include <string>
+
 using namespace std;
 
 void addEmployee()
 {
-string id, name, department, designation;
+    string id, name, department, designation;
 
-cout &lt;&lt; &quot;Enter employee ID: &quot;;
-getline(cin, id);
+    cout << "Enter employee ID: ";
+    if (!getline(cin, id)) return;
 
-cout &lt;&lt; &quot;Enter full name: &quot;;
-getline(cin, name);
+    cout << "Enter full name: ";
+    if (!getline(cin, name)) return;
 
-cout &lt;&lt; &quot;Enter department: &quot;;
-getline(cin, department);
+    cout << "Enter department: ";
+    if (!getline(cin, department)) return;
 
-cout &lt;&lt; &quot;Enter designation: &quot;;
-getline(cin, designation);
+    cout << "Enter designation: ";
+    if (!getline(cin, designation)) return;
 
-ofstream file(&quot;employee_details.txt&quot;, ios::app);
+    ofstream file("employee_details.txt", ios::app);
 
-if (!file) {
-cout &lt;&lt; &quot;Could not open the file for writing.\n&quot;;
+    if (!file)
+    {
+        cout << "Could not open the file for writing.\n";
+        return;
+    }
 
-return;
-}
+    file << id << " | " << name << " | "
+         << department << " | " << designation << '\n';
 
-file &lt;&lt; id &lt;&lt; &quot; | &quot; &lt;&lt; name &lt;&lt; &quot; | &quot;
-&lt;&lt; department &lt;&lt; &quot; | &quot; &lt;&lt; designation &lt;&lt; &#39;\n&#39;;
-file.close();
+    file.close();
 
-if (file)
-cout &lt;&lt; &quot;Employee record saved.\n&quot;;
-else
-cout &lt;&lt; &quot;Could not save the record.\n&quot;;
+    if (file)
+        cout << "Employee record saved.\n";
+    else
+        cout << "Could not save the record.\n";
 }
 
 void displayEmployees()
 {
-ifstream file(&quot;employee_details.txt&quot;);
+    ifstream file("employee_details.txt");
 
-if (!file)
-{
-cout &lt;&lt; &quot;Could not open the employee file. Add a record first.\n&quot;;
-return;
-}
+    if (!file)
+    {
+        cout << "Could not open the employee file. Add a record first.\n";
+        return;
+    }
 
-cout &lt;&lt; &quot;\nID | Name | Department | Designation\n&quot;;
+    cout << "\nID | Name | Department | Designation\n";
 
-string line;
-while (getline(file, line))
-{
-
-cout &lt;&lt; line &lt;&lt; &#39;\n&#39;;
-}
-
-file.close();
+    string line;
+    while (getline(file, line))
+    {
+        cout << line << '\n';
+    }
 }
 
 int main()
 {
-string choice;
+    string choice;
 
-while (true)
-{
-cout &lt;&lt; &quot;\n1. Add employee\n&quot;
-&lt;&lt; &quot;2. Display employees\n&quot;
-&lt;&lt; &quot;3. Exit\n&quot;
-&lt;&lt; &quot;Enter your choice: &quot;;
+    while (true)
+    {
+        cout << "\n1. Add employee\n"
+             << "2. Display employees\n"
+             << "3. Exit\n"
+             << "Enter your choice: ";
 
-if (!getline(cin, choice) || choice == &quot;3&quot;)
-break;
+        if (!getline(cin, choice) || choice == "3")
+            break;
 
-if (choice == &quot;1&quot;)
-addEmployee();
-else if (choice == &quot;2&quot;)
-displayEmployees();
-else
-cout &lt;&lt; &quot;Please enter 1, 2, or 3.\n&quot;;
-}
+        if (choice == "1")
+            addEmployee();
+        else if (choice == "2")
+            displayEmployees();
+        else
+            cout << "Please enter 1, 2, or 3.\n";
+    }
 
-return 0;
+    return 0;
 }
